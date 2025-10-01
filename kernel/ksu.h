@@ -24,19 +24,13 @@
 #define CMD_IS_SU_ENABLED 14
 #define CMD_ENABLE_SU 15
 
-#ifdef CONFIG_KSU_MANUAL_SU
-#define CMD_SU_ESCALATION_REQUEST 50
-#define CMD_ADD_PENDING_ROOT 51
-#endif
-
 #define CMD_GET_FULL_VERSION 0xC0FFEE1A
 
 #define CMD_ENABLE_KPM 100
 #define CMD_HOOK_TYPE 101
 #define CMD_GET_SUSFS_FEATURE_STATUS 102
-#define CMD_DYNAMIC_MANAGER 103
+#define CMD_DYNAMIC_SIGN 103
 #define CMD_GET_MANAGERS 104
-#define CMD_ENABLE_UID_SCANNER 105
 
 #define EVENT_POST_FS_DATA 1
 #define EVENT_BOOT_COMPLETED 2
@@ -54,11 +48,11 @@
 #endif
 #define KSU_FULL_VERSION_STRING 255
 
-#define DYNAMIC_MANAGER_OP_SET 0
-#define DYNAMIC_MANAGER_OP_GET 1
-#define DYNAMIC_MANAGER_OP_CLEAR 2
+#define DYNAMIC_SIGN_OP_SET 0
+#define DYNAMIC_SIGN_OP_GET 1
+#define DYNAMIC_SIGN_OP_CLEAR 2
 
-struct dynamic_manager_user_config {
+struct dynamic_sign_user_config {
     unsigned int operation;
     unsigned int size;
     char hash[65];
@@ -87,6 +81,7 @@ struct susfs_feature_status {
 	bool status_spoof_cmdline;
 	bool status_open_redirect;
 	bool status_magic_mount;
+	bool status_overlayfs_auto_kstat;
 	bool status_sus_su;
 };
 
@@ -117,6 +112,7 @@ static inline void init_susfs_feature_status(struct susfs_feature_status *status
     SUSFS_FEATURE_CHECK(CONFIG_KSU_SUSFS_SPOOF_CMDLINE_OR_BOOTCONFIG, status_spoof_cmdline);
     SUSFS_FEATURE_CHECK(CONFIG_KSU_SUSFS_OPEN_REDIRECT, status_open_redirect);
     SUSFS_FEATURE_CHECK(CONFIG_KSU_SUSFS_HAS_MAGIC_MOUNT, status_magic_mount);
+    SUSFS_FEATURE_CHECK(CONFIG_KSU_SUSFS_SUS_OVERLAYFS, status_overlayfs_auto_kstat);
     SUSFS_FEATURE_CHECK(CONFIG_KSU_SUSFS_SUS_SU, status_sus_su);
 }
 
